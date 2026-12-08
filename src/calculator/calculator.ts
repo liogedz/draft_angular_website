@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { CurrencyPipe, NgClass } from '@angular/common';
-import { LIST_SERVICES } from '@common/list-services';
+import { LIST_SERVICES } from '../shared/list-services';
 
 @Component({
   selector: 'app-calculator',

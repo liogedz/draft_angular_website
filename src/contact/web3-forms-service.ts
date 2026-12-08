@@ -1,13 +1,14 @@
-import { Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ContactData } from '@common/contact-data';
-import { environment } from '@common/environment';
+import { ContactData } from '../shared/contact-data';
+import { environment } from '../shared/environment';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class Web3FormsService {
   url = environment.web3FormUrl;
   key = environment.web3FormKey;
-  constructor(private http: HttpClient) {}
+
+  http: HttpClient = inject(HttpClient);
 
   send(data: ContactData, captchaToken: string) {
     // console.log(data);

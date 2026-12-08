@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { NavbarService } from '@services/navbar-service';
-import { ClickOutside } from '@shared/click-outside';
+import { NavbarService } from './navbar-service';
+import { ClickOutside } from '../shared/click-outside';
 
 @Component({
   selector: 'app-header',

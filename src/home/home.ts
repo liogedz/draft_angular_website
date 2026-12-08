@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { TEXTS } from '@common/texts';
-import { Carousel } from '@components/carousel/carousel';
+import { TEXTS } from '../shared/texts';
+import { Carousel } from '../carousel/carousel';
 
 @Component({
   selector: 'app-home',

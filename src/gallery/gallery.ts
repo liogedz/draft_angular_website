@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { Carousel } from '@components/carousel/carousel';
-import { skyGalleryImages } from '@common/sky-gallery-images';
+import { Carousel } from '../carousel/carousel';
+import { skyGalleryImages } from '../shared/sky-gallery-images';
 import { NgClass } from '@angular/common';
-import { macroGalleryImages } from '@common/macroGalleryImages';
+import { macroGalleryImages } from '../shared/macroGalleryImages';
 
 @Component({
   selector: 'app-gallery',

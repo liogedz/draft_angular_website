@@ -1,20 +1,16 @@
-import {Injectable, signal} from '@angular/core';
+import { Service, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class NavbarService {
-
   isMobileMenuOpen = signal(false);
   isServicesOpen = signal(false);
 
   toggleMobileMenu() {
-    this.isMobileMenuOpen.update(v => !v);
-
+    this.isMobileMenuOpen.update((v) => !v);
   }
 
   toggleServices() {
-    this.isServicesOpen.update(v => !v);
+    this.isServicesOpen.update((v) => !v);
   }
 
   closeAll() {

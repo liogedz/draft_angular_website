@@ -1,11 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
-import { ContactData } from '@common/contact-data';
+import { ContactData } from '../shared/contact-data';
 import { email, form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
-import { Web3FormsService } from '@services/web3-forms-service';
+import { Web3FormsService } from './web3-forms-service';
 import { NgHcaptchaModule } from 'ng-hcaptcha';
-import { ContactError } from '@components/contact-error/contact-error';
-import { ContactSuccess } from '@components/contact-success/contact-success';
+import { ContactError } from './contact-error/contact-error';
+import { ContactSuccess } from './contact-success/contact-success';
 
 @Component({
   selector: 'app-contact',

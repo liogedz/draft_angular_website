@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { Home } from '@components/home/home';
-import { About } from '@components/about/about';
-import { Contact } from '@components/contact/contact';
-import { ServicesComponent } from '@components/services-component/services-component';
-import { Calculator } from '@components/calculator/calculator';
-import { Gallery } from '@components/gallery/gallery';
+import { Home } from '../home/home';
+import { About } from '../about/about';
+import { Contact } from '../contact/contact';
+import { ServicesComponent } from '../services-component/services-component';
+import { Calculator } from '../calculator/calculator';
+import { Gallery } from '../gallery/gallery';
 
 export const routes: Routes = [
   { path: '', component: Home },
