@@ -5,6 +5,5 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './about.html',
   styleUrl: './about.css',
-  standalone: true,
 })
 export class About {}

@@ -5,6 +5,7 @@ import {
   ContentChildren,
   DestroyRef,
   ElementRef,
+  inject,
   QueryList,
   signal,
 } from '@angular/core';
@@ -14,7 +15,6 @@ import {
   imports: [],
   templateUrl: './carousel.html',
   styleUrl: './carousel.css',
-  standalone: true,
 })
 export class Carousel implements AfterViewInit {
   @ContentChildren('slide', { read: ElementRef })
@@ -33,7 +33,7 @@ export class Carousel implements AfterViewInit {
 
   slideIndexes = computed(() => Array.from({ length: this.slideCount() }, (_, i) => i));
 
-  constructor(private destroyRef: DestroyRef) {}
+  destroyRef: DestroyRef = inject(DestroyRef);
 
   ngAfterViewInit(): void {
     this.updateSlideWidth();

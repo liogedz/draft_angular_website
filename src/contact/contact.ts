@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ContactData } from '../shared/contact-data';
 import { email, form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -12,7 +12,6 @@ import { ContactSuccess } from './contact-success/contact-success';
   imports: [FormRoot, FormField, NgHcaptchaModule, ContactError, ContactSuccess],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
-  standalone: true,
 })
 export class Contact {
   readonly status = signal<'idle' | 'success' | 'sending' | 'error'>('idle');
@@ -23,6 +22,9 @@ export class Contact {
     subject: '',
     message: '',
   });
+  isCaptchaMissing = computed(() => !this.captchaToken());
+  isFormDisabled = computed(() => this.hasFormErrors() || this.isCaptchaMissing());
+  web3FormService: Web3FormsService = inject(Web3FormsService);
   contactForm = form(
     this.contactModel,
     (fieldPath) => {
@@ -59,10 +61,6 @@ export class Contact {
       this.contactForm.subject().touched() ||
       this.contactForm.message().touched(),
   );
-  isCaptchaMissing = computed(() => !this.captchaToken());
-  isFormDisabled = computed(() => this.hasFormErrors() || this.isCaptchaMissing());
-
-  constructor(private web3FormService: Web3FormsService) {}
 
   onVerify(token: string) {
     this.captchaToken.set(token);
@@ -78,10 +76,8 @@ export class Contact {
 
   onSendAnother() {
     this.status.set('idle');
-    this.contactModel.update((value) => ({
-      ...value,
-      subject: '',
-      message: '',
-    }));
+    this.captchaToken.set('');
+    this.contactModel.update((value) => ({ ...value, subject: '', message: '' }));
+    this.contactForm().reset();
   }
 }

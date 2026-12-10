@@ -8,7 +8,6 @@ import { Carousel } from '../carousel/carousel';
   imports: [NgClass, Carousel],
   templateUrl: './home.html',
   styleUrl: './home.css',
-  standalone: true,
 })
 export class Home {
   firstCarousel: string[] = [TEXTS.text1, TEXTS.text2, TEXTS.text3, TEXTS.text4, TEXTS.text5];
